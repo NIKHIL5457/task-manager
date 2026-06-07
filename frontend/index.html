@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="app-card">
+      <div class="header">
+        <h1>📝 Task Manager</h1>
+        <div class="stats">
+          <span class="stat-badge active" id="activeCount">Active: 0</span>
+          <span class="stat-badge completed" id="completedCount">Completed: 0</span>
+        </div>
+      </div>
+
+      <!-- Task Form -->
+      <form class="task-form" id="taskForm">
+        <div class="form-group">
+          <input type="text" id="titleInput" placeholder="Task title *" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <textarea id="descriptionInput" placeholder="Description (optional)" class="form-textarea" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <input type="date" id="dueDateInput" class="form-input">
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn">➕ Add Task</button>
+        </div>
+      </form>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="🔍 Search tasks by title...">
+        </div>
+      </div>
+
+      <!-- Task List -->
+      <div id="taskList" class="task-list">
+        <div class="loading-spinner">Loading tasks...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
